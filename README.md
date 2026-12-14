@@ -8,6 +8,9 @@ We design, build, and compete in VEX Robotics competitions with the goal of deve
 
 Orbital 7046U is a student-led VEX team focused on high-level competition and continuous improvement. We compete in the VEX V5 Robotics Competition and document our robots, results, and season progress on this site.
 
+## TO SEE OUR SITE
+Go to https://anshgupta-repos.github.io/orbital-site/ to check out our site!
+
 ### Recent Highlights
 - **2025–2026 (Pushback)** — Tennessee State Champions, Build Award, Worlds qualification
 - **2026–2027 (Override)** — Active season with multiple robots and event awards
