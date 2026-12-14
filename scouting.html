@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbital Scouting Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scouting.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html">ORBITAL <span>7046U</span></a>
+  <button id="menuToggle" class="menu-toggle">☰</button>
+  <ul id="navMenu">
+    <li><a href="index.html">Main Site</a></li>
+    <li><a class="active" href="scouting.html">Scouting</a></li>
+    <li><a href="robots.html">Robots</a></li>
+  </ul>
+</nav>
+
+<main>
+<header class="page-head">
+  <div>
+    <p class="eyebrow">VEX SCOUTING CENTER</p>
+    <h1>Scout smarter.</h1>
+    <p class="sub">Teams, events, notes, reports, and Override strategy — organized in one place.</p>
+  </div>
+  <div id="authBox" class="auth-box">
+    <span id="userLabel">Not signed in</span>
+    <button id="authBtn" class="btn">Log in</button>
+  </div>
+</header>
+
+<section id="authPanel" class="panel hidden">
+  <h2 id="authTitle">Create account</h2>
+  <div class="form-grid">
+    <input id="authEmail" type="email" placeholder="Email">
+    <input id="authPassword" type="password" placeholder="Password">
+    <input id="displayName" type="text" placeholder="Display name (for new accounts)">
+  </div>
+  <div class="actions">
+    <button id="authSubmit" class="btn primary">Create account</button>
+    <button id="authSwitch" class="btn ghost">Already have an account?</button>
+  </div>
+  <p id="authMessage" class="message"></p>
+</section>
+
+<div id="app" class="hidden">
+  <div class="tabs">
+    <button class="tab active" data-view="dashboard">Dashboard</button>
+    <button class="tab" data-view="teams">Teams</button>
+    <button class="tab" data-view="events">Events</button>
+    <button class="tab" data-view="workspace">My Workspace</button>
+    <button class="tab" data-view="whiteboard">Whiteboard</button>
+    <button class="tab" data-view="scouting">Scouting</button>
+  </div>
+
+  <section id="view-dashboard" class="view active">
+    <div class="cards">
+      <div class="stat"><span id="folderCount">0</span><small>Folders</small></div>
+      <div class="stat"><span id="noteCount">0</span><small>Notes</small></div>
+      <div class="stat"><span id="boardCount">0</span><small>Whiteboards</small></div>
+      <div class="stat"><span id="reportCount">0</span><small>Reports</small></div>
+    </div>
+    <div class="panel">
+      <h2>Welcome to your workspace</h2>
+      <p>Create folders such as <b>States</b>, <b>Worlds</b>, <b>Alliance Research</b>, or <b>2026–27 Override</b>. Your saved notes, boards, and scouting reports can then be moved into them.</p>
+      <div class="quick-actions">
+        <button class="btn primary" id="quickFolder">+ New Folder</button>
+        <button class="btn" data-go="workspace">Open Workspace</button>
+        <button class="btn" data-go="whiteboard">Open Whiteboard</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-teams" class="view">
+    <div class="section-top"><div><h2>Teams</h2><p>Search the available VEX team directory.</p></div><input id="teamSearch" class="search" placeholder="Search teams, numbers, names, cities..."></div>
+    <div id="teamList" class="grid-list"></div>
+  </section>
+
+  <section id="view-events" class="view">
+    <div class="section-top"><div><h2>Events</h2><p>Find tournaments and organize your scouting research.</p></div><input id="eventSearch" class="search" placeholder="Search events, regions, cities..."></div>
+    <div id="eventList" class="grid-list"></div>
+  </section>
+
+  <section id="view-workspace" class="view">
+    <div class="section-top">
+      <div><h2>My Workspace</h2><p id="folderDescription">Everything you save, organized your way.</p></div>
+      <button id="newFolder" class="btn primary">+ New Folder</button>
+    </div>
+    <div class="workspace-layout">
+      <aside class="folder-sidebar">
+        <button class="folder-link active" data-folder="all">📁 All Items <span id="allCount">0</span></button>
+        <button class="folder-link" data-folder="root">▱ Unfiled <span id="rootCount">0</span></button>
+        <div id="folderList"></div>
+      </aside>
+      <div>
+        <div class="workspace-toolbar">
+          <input id="workspaceSearch" class="search" placeholder="Search your notes, boards, and reports...">
+          <select id="workspaceType"><option value="all">All types</option><option value="notes">Notes</option><option value="whiteboards">Whiteboards</option><option value="reports">Reports</option></select>
+        </div>
+        <div id="workspaceItems" class="workspace-items"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-whiteboard" class="view">
+    <div class="section-top">
+      <div><h2>Override Strategy Board</h2><p>Draw paths, mark positions, and save the board into a folder.</p></div>
+      <div class="actions"><input id="boardName" class="compact-input" value="New Override Strategy"><select id="boardFolder"></select><button id="saveBoard" class="btn primary">Save Board</button></div>
+    </div>
+    <div class="board-wrap">
+      <div class="board-tools">
+        <button class="tool active" data-tool="draw">✎ Draw</button>
+        <button class="tool" data-tool="erase">⌫ Erase</button>
+        <button id="clearBoard" class="tool">Clear</button>
+        <label>Size <input id="brushSize" type="range" min="2" max="18" value="5"></label>
+        <label>Color <input id="brushColor" type="color" value="#ffffff"></label>
+      </div>
+      <canvas id="fieldCanvas" width="1000" height="700"></canvas>
+    </div>
+  </section>
+
+  <section id="view-scouting" class="view">
+    <div class="section-top"><div><h2>Scouting Report</h2><p>Save a quick match report into your workspace.</p></div></div>
+    <div class="panel">
+      <div class="form-grid">
+        <input id="reportTeam" placeholder="Team number">
+        <input id="reportMatch" placeholder="Match / event">
+        <input id="reportTitle" placeholder="Report title">
+        <select id="reportFolder"></select>
+      </div>
+      <textarea id="reportBody" class="large-text" placeholder="Auton, driver, scoring, defense, reliability, notes..."></textarea>
+      <button id="saveReport" class="btn primary">Save Report</button>
+    </div>
+  </section>
+</div>
+</main>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <button id="closeModal" class="modal-close">×</button>
+    <h2 id="modalTitle">New Folder</h2>
+    <input id="modalInput" placeholder="Folder name">
+    <div class="actions"><button id="modalCancel" class="btn">Cancel</button><button id="modalSave" class="btn primary">Create</button></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="scouting.js"></script>
+</body>
+</html>
