@@ -16,6 +16,7 @@ Go to https://anshgupta-repos.github.io/orbital-site/ to check out our site!
 - **2026–2027 (Override)** — Active season with multiple robots and event awards
 
 ## Features
+- **CONTACT SECTION CURRENTLY NOT WORKING** — Being fixed in next update!
 
 - **Home page** — Team intro, mission & vision, season stats, interactive timeline, and sponsors
 - **Robots page** — Season-by-season robot archive with expandable cards (About / Specs / Results), image galleries, and video embeds
